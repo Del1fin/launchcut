@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2347C8FF'/%3E%3Cstop offset='1' stop-color='%238C52FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='28' fill='%23050814'%3ELC%3C/text%3E%3C/svg%3E" />
+<title>LaunchCut — Cinematic Launch Videos for AI, SaaS & Web3 in 72 Hours</title>
+<meta name="description" content="We turn your real product UI into a 30–45s launch film (16:9 + 9:16) with voiceover and studio sound design in 72 hours. Founding offer: $350." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050814;
+    --bg2: #0a1024;
+    --card: rgba(15, 23, 46, 0.72);
+    --border: rgba(148, 163, 184, 0.18);
+    --cyan: #47C8FF;
+    --violet: #8C52FF;
+    --gold: #F0C674;
+    --green: #34D399;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55; overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(71,200,255,0.18) 0%, transparent 44%),
+      radial-gradient(circle at 86% 18%, rgba(140,82,255,0.20) 0%, transparent 42%),
+      linear-gradient(rgba(71,200,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(71,200,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, 64px 64px, 64px 64px;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: rgba(5, 8, 20, 0.78);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-in {
+    height: 70px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 11px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    color: #050814; font-weight: 900; font-size: 16px;
+    box-shadow: 0 0 26px rgba(71,200,255,0.45);
+  }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .nav-links a:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    cursor: pointer; border: none;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(95deg, var(--cyan), var(--violet)); color: #050814;
+    box-shadow: 0 0 32px rgba(71,200,255,0.34);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.05); color: #fff;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+  .btn-lg { padding: 15px 30px; font-size: 16px; }
+
+  /* Hero */
+  .hero { padding: 84px 0 64px; text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(71,200,255,0.10); border: 1px solid rgba(71,200,255,0.32);
+    color: #7dd3fc; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(38px, 6vw, 68px);
+    font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; max-width: 900px; margin: 0 auto;
+    background: linear-gradient(180deg, #ffffff 25%, #a5b4fc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    max-width: 650px; margin: 22px auto 34px; font-size: 18px; color: var(--muted);
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 48px; }
+
+  .proof-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    max-width: 860px; margin: 0 auto;
+    padding: 18px 22px; border-radius: 20px;
+    background: rgba(15,23,46,0.55); border: 1px solid var(--border);
+  }
+  .proof-item strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #fff; }
+  .proof-item span { font-size: 13px; color: var(--muted); }
+
+  /* Section Headers */
+  section { padding: 72px 0; }
+  .sec-head { text-align: center; margin-bottom: 44px; }
+  .sec-k { font-size: 13px; font-weight: 800; color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase; }
+  .sec-h { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 700; margin-top: 10px; letter-spacing: -0.02em; }
+  .sec-p { color: var(--muted); max-width: 600px; margin: 12px auto 0; font-size: 16px; }
+
+  /* Work Grid */
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .demo-card {
+    border-radius: 22px; overflow: hidden; position: relative;
+    background: linear-gradient(155deg, rgba(24,36,72,0.82), rgba(10,16,34,0.94));
+    border: 1px solid rgba(125,211,252,0.28);
+    box-shadow:
+      0 28px 65px rgba(0,0,0,0.62),
+      0 0 0 1px rgba(255,255,255,0.05) inset,
+      0 1.5px 0 rgba(255,255,255,0.3) inset;
+    display: flex; flex-direction: column;
+    transform-style: preserve-3d;
+    transition: border-color 0.22s ease, transform 0.16s ease-out, box-shadow 0.22s ease;
+  }
+  .demo-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(71,200,255,0.16), transparent 65%);
+    opacity: 0; transition: opacity 0.22s ease;
+  }
+  .demo-card:hover {
+    border-color: rgba(71,200,255,0.65);
+    box-shadow: 0 36px 80px rgba(0,0,0,0.75), 0 0 42px rgba(71,200,255,0.22), 0 1.5px 0 rgba(255,255,255,0.42) inset;
+  }
+  .demo-card:hover::after { opacity: 1; }
+  .vid-box {
+    position: relative; aspect-ratio: 16 / 9; background: #02040a; overflow: hidden;
+  }
+  .vid-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sound-btn {
+    position: absolute; right: 12px; top: 12px; z-index: 3;
+    padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(5,8,20,0.82); color: #fff; font-size: 12px; font-weight: 700;
+    cursor: pointer; backdrop-filter: blur(8px);
+  }
+  .sound-btn:hover { background: rgba(71,200,255,0.28); border-color: var(--cyan); }
+  .demo-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .demo-tag {
+    align-self: flex-start; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(71,200,255,0.12); color: var(--cyan); border: 1px solid rgba(71,200,255,0.3);
+  }
+  .demo-tag.gold { background: rgba(240,198,116,0.12); color: var(--gold); border-color: rgba(240,198,116,0.35); }
+  .demo-tag.green { background: rgba(52,211,153,0.12); color: var(--green); border-color: rgba(52,211,153,0.35); }
+  .demo-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
+  .demo-desc { font-size: 14px; color: var(--muted); }
+
+  /* Process */
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step-card {
+    padding: 28px; border-radius: 22px;
+    background: linear-gradient(155deg, rgba(22,34,68,0.72), rgba(10,15,32,0.92));
+    border: 1px solid rgba(148,163,184,0.22);
+    box-shadow: 0 22px 50px rgba(0,0,0,0.5), inset 0 1.5px 0 rgba(255,255,255,0.22);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .step-card:hover { transform: translateY(-4px); border-color: rgba(71,200,255,0.48); }
+  .step-num {
+    width: 38px; height: 38px; border-radius: 12px; margin-bottom: 18px;
+    background: rgba(71,200,255,0.14); border: 1px solid rgba(71,200,255,0.38);
+    color: var(--cyan); font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 8px; }
+  .step-card p { font-size: 14px; color: var(--muted); }
+
+  /* Pricing */
+  .price-grid { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 24px; max-width: 960px; margin: 0 auto; }
+  .price-card {
+    padding: 34px; border-radius: 26px; background: var(--card); border: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  }
+  .price-card.featured {
+    background: linear-gradient(150deg, rgba(20,34,70,0.92), rgba(10,16,36,0.96));
+    border: 1.5px solid rgba(71,200,255,0.52);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 60px rgba(71,200,255,0.14);
+  }
+  .slot-pill {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: rgba(240,198,116,0.15); border: 1px solid rgba(240,198,116,0.5);
+    color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .price-row { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 6px; }
+  .price-now { font-family: 'Space Grotesk', sans-serif; font-size: 54px; font-weight: 700; line-height: 1; }
+  .price-old { font-size: 24px; color: var(--muted); text-decoration: line-through; }
+  .feat-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 15px; color: #dbeafe; margin-top: 18px; }
+  .feat-list li::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 10px; }
+
+  /* Contact CTA */
+  .cta-box {
+    padding: 54px 36px; border-radius: 28px; text-align: center;
+    background: linear-gradient(145deg, rgba(71,200,255,0.12), rgba(140,82,255,0.12));
+    border: 1px solid rgba(71,200,255,0.32);
+  }
+  .cta-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); margin-bottom: 14px; }
+  .cta-box p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+
+  footer {
+    padding: 36px 0 48px; text-align: center; font-size: 13px; color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-cta-short { display: none; }
+  @media (max-width: 920px) {
+    .work-grid, .steps-grid, .price-grid { grid-template-columns: 1fr; }
+    .proof-strip { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .nav-cta-full { display: none; }
+    .nav-cta-short { display: inline; }
+    nav .btn { padding: 9px 16px; font-size: 13px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="logo-mark">LC</span>LaunchCut</a>
+    <div class="nav-links">
+      <a href="#work">Demos</a>
+      <a href="#process">How It Works</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a class="btn btn-primary" href="#contact"><span class="nav-cta-full">Book Founding Slot ($350)</span><span class="nav-cta-short">Book ($350)</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse-dot"></span>3 Founding Slots Open · 72h Delivery</div>
+    <h1>Cinematic Launch Videos for AI, SaaS &amp; Web3.</h1>
+    <p class="hero-sub">Stop launching great products with a blurry Loom or static screenshots. We turn your real UI into a 30–45s launch film with studio sound design &amp; voiceover in 72 hours.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary btn-lg" href="#contact">Claim a $350 Founding Slot</a>
+      <a class="btn btn-ghost btn-lg" href="#work">Watch 3 Demos ↓</a>
+    </div>
+    <div class="proof-strip">
+      <div class="proof-item"><strong>72 Hours</strong><span>From brief to first full cut</span></div>
+      <div class="proof-item"><strong>16:9 + 9:16</strong><span>Site, PH, X &amp; TG ready</span></div>
+      <div class="proof-item"><strong>Zero Calls</strong><span>100% async in TG or Email</span></div>
+      <div class="proof-item"><strong>USDT 50/50</strong><span>TRC-20 &amp; TON accepted</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-k">SHOWCASE</div>
+      <h2 class="sec-h">Real UI. 3D Depth. Studio Sound.</h2>
+      <p class="sec-p">Hit "Play w/ Sound" on any demo — every motion hit is hand-synced with 24-bit spatial SFX and clean commercial audio.</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="demo-card">
+        <div class="vid-box">
+          <video id="v1" src="videos/01_saas_launch.mp4" poster="videos/poster_01.jpg" preload="metadata" loop playsinline controls></video>
+          <button class="sound-btn" onclick="togglePlay('v1', this)">▶ Play w/ Sound</button>
+        </div>
+        <div class="demo-body">
+          <span class="demo-tag">AI / SaaS · Voiceover</span>
+          <h3 class="demo-title">PulseOS — Product Launch Film</h3>
+          <p class="demo-desc">3D camera choreography over live command-bar UI, real-time telemetry charts, EN voiceover &amp; spatial SFX.</p>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="vid-box">
+          <video id="v2" src="videos/02_web3_3d_glass.mp4" poster="videos/poster_02.jpg" preload="metadata" loop playsinline controls></video>
+          <button class="sound-btn" onclick="togglePlay('v2', this)">▶ Play w/ Sound</button>
+        </div>
+        <div class="demo-body">
+          <span class="demo-tag gold">Web3 / DeFi · 3D Glass</span>
+          <h3 class="demo-title">VortexFi — Mainnet Launch Teaser</h3>
+          <p class="demo-desc">Signature dark 3D glass slabs, live cross-chain swap routing, animated TVL counters &amp; cinematic voiceover.</p>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="vid-box">
+          <video id="v3" src="videos/03_tg_miniapp_kinetic.mp4" poster="videos/poster_03.jpg" preload="metadata" loop playsinline controls></video>
+          <button class="sound-btn" onclick="togglePlay('v3', this)">▶ Play w/ Sound</button>
+        </div>
+        <div class="demo-body">
+          <span class="demo-tag green">TG Mini App · Pure Kinetic</span>
+          <h3 class="demo-title">TapVault — Mute-Friendly Feed Promo</h3>
+          <p class="demo-desc">3D floating smartphone rig, pop-out feature pills &amp; beat-synced kinetic typography built to stop scrolling on X &amp; Telegram.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-k">ASYNC WORKFLOW</div>
+      <h2 class="sec-h">Zero Meetings. Delivered in 3 Days.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Drop Your URL (5 min)</h3>
+        <p>Send your site link, top 3 features, and choose Voiceover or Pure Kinetic. 50% USDT upfront locks your slot.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Script &amp; Frames (24h)</h3>
+        <p>We send the beat-by-beat script, voiceover sample, and 2–3 styleframes before animating so direction is 100% locked.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Full Cut &amp; Masters (72h)</h3>
+        <p>Watch the full cut, send one consolidated list of tweaks, and receive clean 16:9 + 9:16 masters after the final 50%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-k">TRANSPARENT PRICING</div>
+      <h2 class="sec-h">Agency-Grade Launch Film. Indie Price.</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <div>
+          <span class="slot-pill">Founding Offer · 3 of 3 Slots Left</span>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;">Launch Cut (30–45s)</h3>
+          <div class="price-row">
+            <span class="price-now">$350</span>
+            <span class="price-old">$700</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted);">50% upfront ($175 USDT), 50% on approval before watermark removal.</p>
+          <ul class="feat-list">
+            <li>30–45s cinematic product launch film (1080p / 2K)</li>
+            <li>Free 9:16 vertical cut for X, Reels &amp; Telegram</li>
+            <li>Script + Studio EN Voiceover OR Pure Kinetic Text</li>
+            <li>24-bit Spatial SFX + Commercial-safe Music</li>
+            <li>1 full revision round · 72–96h delivery</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary btn-lg" href="#contact" style="width:100%;">Reserve Founding Slot →</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="demo-tag" style="margin-bottom:14px;">Fast Turnaround</span>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;">Quick Teaser (15–20s)</h3>
+          <div class="price-row">
+            <span class="price-now">$200</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted);">Built for pinned tweets, feature drops &amp; Telegram channel announcements.</p>
+          <ul class="feat-list">
+            <li>15–20s high-impact looping teaser</li>
+            <li>16:9 or 9:16 format</li>
+            <li>Custom 3D UI motion + 24-bit SFX + Music</li>
+            <li>1 revision · 48h delivery</li>
+          </ul>
+        </div>
+        <a class="btn btn-ghost btn-lg" href="#contact" style="width:100%;">Book 48h Teaser</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Ready to ship a launch video people actually finish?</h2>
+      <p>Send your product URL on Telegram or Email — we'll reply within a few hours with a quick concept idea and confirm slot availability. Payment via USDT (TRC-20 / TON).</p>
+      <div class="hero-ctas" style="margin-bottom:0;">
+        <a class="btn btn-primary btn-lg" id="tg-link" href="https://t.me/Del1fin" target="_blank" rel="noopener">Message on Telegram →</a>
+        <a class="btn btn-ghost btn-lg" id="mail-link" href="mailto:hello.launchcut@gmail.com?subject=LaunchCut%20Founding%20Slot%20($350)">Send an Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 LaunchCut Studio · Cinematic Launch Videos for AI, SaaS &amp; Web3</div>
+</footer>
+
+<script>
+function togglePlay(id, btn) {
+  const v = document.getElementById(id);
+  document.querySelectorAll('video').forEach(el => {
+    if (el.id !== id) { el.pause(); }
+  });
+  document.querySelectorAll('.sound-btn').forEach(b => {
+    if (b !== btn) b.textContent = '▶ Play w/ Sound';
+  });
+  if (v.paused) { v.muted = false; v.play(); btn.textContent = '⏸ Pause'; }
+  else { v.pause(); btn.textContent = '▶ Play w/ Sound'; }
+}
+
+// Interactive 3D Glass Tilt + Specular Glare on hover
+document.querySelectorAll('.demo-card, .price-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--mx', `${x * 100}%`);
+    card.style.setProperty('--my', `${y * 100}%`);
+    const rx = (0.5 - y) * 7;
+    const ry = (x - 0.5) * 9;
+    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>
