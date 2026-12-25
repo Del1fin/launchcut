@@ -61,6 +61,12 @@
   }
   .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 600; color: var(--muted); }
   .nav-links a:hover { color: #fff; }
+  .lang-switch {
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1;
+  }
+  .lang-switch:hover { border-color: var(--cyan); color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 700;
@@ -260,7 +266,10 @@
       <a href="#process">How It Works</a>
       <a href="#pricing">Pricing</a>
     </div>
-    <a class="btn btn-primary" href="#contact"><span class="nav-cta-full">Book Founding Slot ($350)</span><span class="nav-cta-short">Book ($350)</span></a>
+    <div class="nav-right">
+      <a class="lang-switch" href="ru.html">RU</a>
+      <a class="btn btn-primary" href="#contact"><span class="nav-cta-full">Book Founding Slot ($350)</span><span class="nav-cta-short">Book ($350)</span></a>
+    </div>
   </div>
 </nav>
 
@@ -460,7 +469,7 @@ function fallbackCopy(text, cb) {
   document.body.removeChild(ta); cb();
 }
 
-// Interactive 3D Glass Tilt + Specular Glare on hover
+// Interactive Specular Glare on hover (crisp 2D lift, zero CSS 3D text blur)
 document.querySelectorAll('.demo-card, .price-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
@@ -468,9 +477,7 @@ document.querySelectorAll('.demo-card, .price-card').forEach(card => {
     const y = (e.clientY - r.top) / r.height;
     card.style.setProperty('--mx', `${x * 100}%`);
     card.style.setProperty('--my', `${y * 100}%`);
-    const rx = (0.5 - y) * 7;
-    const ry = (x - 0.5) * 9;
-    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    card.style.transform = 'translateY(-4px)';
   });
   card.addEventListener('mouseleave', () => {
     card.style.transform = '';
